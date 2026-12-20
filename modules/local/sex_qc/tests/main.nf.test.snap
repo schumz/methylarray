@@ -12,7 +12,7 @@
                     "sex_discordant_samples.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "3": [
-                    "versions.yml:md5,f390719012972393a445b554a339dfa5"
+                    "versions.yml:md5,42ac004ef0d222c5f8a2bbfb2f1e6ba9"
                 ],
                 "qc_pred_sex_csv": [
                     "qc_predicted_sex.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -24,11 +24,11 @@
                     "08_plotSex_predicted.png:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    "versions.yml:md5,f390719012972393a445b554a339dfa5"
+                    "versions.yml:md5,42ac004ef0d222c5f8a2bbfb2f1e6ba9"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:57.116228",
+        "timestamp": "2026-11-06T22:04:44.436766",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

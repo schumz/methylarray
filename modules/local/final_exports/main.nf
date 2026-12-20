@@ -2,8 +2,10 @@ process FINAL_EXPORTS {
 
     tag "final_exports"
     label 'process_low'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/final_exports/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/fc/fc2bd8ac6a1f11b72d19cd6fd8805156bb53ad6fbb5c27c1828c5a73b95712b8/data' :
+        'community.wave.seqera.io/library/r-optparse_r-readr:7ceb3834ca2c528c' }"
 
     input:
     path beta_clean_rds
@@ -46,7 +48,7 @@ process FINAL_EXPORTS {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
+        r-base: 4.5.3
     END_VERSIONS
     """
 }

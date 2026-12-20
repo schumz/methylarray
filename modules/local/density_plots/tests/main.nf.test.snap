@@ -9,7 +9,7 @@
                     "07_density_beta_sesame.png:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "2": [
-                    "versions.yml:md5,4214ed7f4644eac1dbdec7203dceb211"
+                    "versions.yml:md5,aa5fb48546ad468124077df208e02644"
                 ],
                 "density_raw_plot": [
                     "06_density_beta_raw.png:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -18,11 +18,11 @@
                     "07_density_beta_sesame.png:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    "versions.yml:md5,4214ed7f4644eac1dbdec7203dceb211"
+                    "versions.yml:md5,aa5fb48546ad468124077df208e02644"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:25.765066",
+        "timestamp": "2026-11-06T22:04:13.505121",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

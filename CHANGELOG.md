@@ -25,7 +25,6 @@ Initial release of nf-core/methylarray, created with the [nf-core](https://nf-co
 - COVARIATE_PCA: Principal component analysis of beta values versus clinical covariates; optional ChAMP SVD analysis (enabled with `--run_covariate_pca`).
 - DMP_LIMMA: Differential methylation position analysis using limma with optional ComBat batch correction (enabled with `--run_dmp`).
 - DMR_DMRCATE: Differential methylation region analysis using DMRcate with EPICv2 replicate remapping (enabled with `--run_dmr`).
-- LOG_VERSIONS: Logging of all R/Bioconductor package versions for reproducibility.
 - Parameters: `--annotation`, `--genome_build`, `--p_det`, `--fail_sample_fr`, `--fail_probe_fr`, `--sesame_prep`, `--do_rmsnpandch`, `--snp_dist_bp`, `--snp_maf`, `--do_estimate_cellcomp`, `--filter_xy`, `--filter_noncg`, `--export_csv_matrices`, `--save_final_matrices_rds`, `--matrix_rds_compression`, `--keep_groups`, `--epicv2_remap`, `--posreps_strategy`, `--run_covariate_pca`, `--run_champ_svd`, `--run_dmp`, `--run_dmr`.
 - Bead count masking (minimum 3 beads per probe) is applied internally by SeSAMe's `qualityMask` (Q step) inside `SESAME_POOBAH_QC`, replacing the former two-stage approach that also applied `minfi::getNBeads()` in `FILTER_XY_NONCG_BEADS`. The parameters `--filter_beads`, `--bead_min`, and `--bead_fail_frac` have been removed.
 - Support for Docker, Singularity, Conda/Mamba, Podman, Charliecloud, Apptainer and Wave execution profiles.
@@ -35,21 +34,14 @@ Initial release of nf-core/methylarray, created with the [nf-core](https://nf-co
 
 ### `Dependencies`
 
-- R 4.4.0 (Bioconductor 3.19 base image)
-- minfi 1.48.0
-- sesame 1.18.0
-- sesameData 1.18.0
-- limma 3.58.0
-- DMRcate 2.16.0
-- FlowSorted.Blood.EPIC 2.4.0
-- ChAMP 2.32.0
-- sva 3.50.0
-- missMethyl 1.36.0
-- pheatmap 1.0.12
-- ggplot2 3.5.1
-- dplyr 1.1.4
-- readr 2.1.5
-- optparse 1.7.5
-- yaml 2.3.10
+Each module ships its own pinned `environment.yml` and a Seqera Containers image (Docker and Singularity).
 
-### `Deprecated`
+- R 4.5.3 (Bioconductor 3.22)
+- minfi 1.56.0
+- sesame 1.28.1
+- sesameData 1.28.0
+- limma 3.66.0
+- DMRcate 3.6.0
+- FlowSorted.Blood.EPIC 2.14.0
+- ChAMP 2.28.0 and sva 3.46.0 (COVARIATE_PCA only, R 4.2.3)
+- sva 3.58.0

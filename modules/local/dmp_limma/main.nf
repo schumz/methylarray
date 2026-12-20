@@ -2,8 +2,10 @@ process DMP_LIMMA {
 
     tag "dmp_limma"
     label 'process_medium'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/dmp_limma/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/2f/2f019a4a6abe10aa6a50f99e6eb21ed98dcbac6689610c0c5406cb39923520e9/data' :
+        'community.wave.seqera.io/library/bioconductor-limma_bioconductor-sva_r-dplyr_r-optparse_pruned:7ba07feef955960f' }"
 
     input:
     path mvals_aligned_rds
@@ -43,8 +45,8 @@ process DMP_LIMMA {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
-        r-limma: 3.58.0
+        r-base: 4.5.3
+        r-limma: 3.66.0
     END_VERSIONS
     """
 }

@@ -161,7 +161,8 @@ tryCatch({
       bVals2[idx] <- rm[idx[,1]]
     }
 
-    ChAMP::champ.SVD(beta=as.data.frame(bVals2), pd=pd, resultsDir=out_dir)
+    # champ.SVD() pastes the file name directly onto resultsDir, hence the trailing slash
+    ChAMP::champ.SVD(beta=as.data.frame(bVals2), pd=pd, resultsDir=paste0(out_dir, "/"))
   }
 }, error = function(e) {
   message("ERROR: ", conditionMessage(e))

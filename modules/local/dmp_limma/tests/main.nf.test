@@ -12,6 +12,10 @@ nextflow_process {
         options "-stub"
 
         when {
+            // The test profile disables this step, so enable it for the process to run
+            params {
+                run_dmp = true
+            }
             process {
                 """
                 input[0] = file("stub_mvals_aligned.rds")

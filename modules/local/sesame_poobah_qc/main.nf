@@ -2,8 +2,10 @@ process SESAME_POOBAH_QC {
 
     tag "sesame_poobah_qc"
     label 'process_high'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/sesame_poobah_qc/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/6d/6ddf437698ee9234b38ca185d417ee174958d9d95cb4bbaa1efa6dc54ab8df6a/data' :
+        'community.wave.seqera.io/library/bioconductor-biocparallel_bioconductor-illuminahumanmethylationepicv2anno.20a1.hg38_bioconductor-illuminahumanmethylationepicv2manifest_bioconductor-minfi_pruned:6b51385c6742da55' }"
 
     input:
     path rg0_rds
@@ -54,9 +56,9 @@ process SESAME_POOBAH_QC {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
-        r-sesame: 1.18.0
-        r-minfi: 1.48.0
+        r-base: 4.5.3
+        r-sesame: 1.28.1
+        r-minfi: 1.56.0
     END_VERSIONS
     """
 }

@@ -9,7 +9,7 @@
                     "filtering_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "2": [
-                    "versions.yml:md5,25c7cd37b6e19c801104bb75c63abb9c"
+                    "versions.yml:md5,e148c29640ea16e2a2deec784143b725"
                 ],
                 "beta3_rds": [
                     "beta3.rds:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -18,11 +18,11 @@
                     "filtering_summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    "versions.yml:md5,25c7cd37b6e19c801104bb75c63abb9c"
+                    "versions.yml:md5,e148c29640ea16e2a2deec784143b725"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:34.935438",
+        "timestamp": "2026-11-06T22:04:24.866232",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

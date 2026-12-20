@@ -1,11 +1,18 @@
-name: nf-core-methylarray
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
 channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconductor-sesame=1.18.0
-  - bioconductor-sesamedata=1.18.0
-  - bioconductor-minfi=1.48.0
-  - r-readr=2.1.5
-  - r-optparse=1.7.5
-  - r-base=4.4.0
+  - bioconda::bioconductor-biocparallel=1.44.0
+  - bioconda::bioconductor-illuminahumanmethylationepicv2anno.20a1.hg38=1.0.0
+  - bioconda::bioconductor-illuminahumanmethylationepicv2manifest=1.0.0
+  - bioconda::bioconductor-minfi=1.56.0
+  - bioconda::bioconductor-sesame=1.28.1
+  - bioconda::bioconductor-sesamedata=1.28.0
+  # Reference BLAS instead of OpenBLAS: OpenBLAS' large static TLS makes
+  # preprocessCore's pthread_create() fail (EINVAL) on x86_64 in openSesame's
+  # dye bias correction (normalize.quantiles.use.target).
+  - conda-forge::libblas=3.11.0=*netlib
+  - conda-forge::r-optparse=1.8.2
+  - conda-forge::r-readr=2.2.0

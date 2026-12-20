@@ -24,7 +24,7 @@ snp_maf       <- opt$snp_maf
 
 if (is.null(beta_path) || !file.exists(beta_path)) stop("Beta3 RDS not found: ", beta_path)
 
-req("DMRcate"); req("sesame")
+req("DMRcate")
 
 tryCatch({
   beta_in <- readRDS(beta_path)
@@ -46,7 +46,7 @@ tryCatch({
   }
   say("DMP after rmSNPandCH:", nrow(beta_dmp))
 
-  beta_clean <- sesame::betasCollapseToPfx(beta_dmp)
+  beta_clean <- collapse_to_prefix(beta_dmp)
   say("DMP after collapse:", nrow(beta_clean))
 
   saveRDS(beta_clean, out_clean)

@@ -273,13 +273,6 @@
                     "help_text": "When `true`, runs region-level differential methylation analysis using the `DMRcate` package. Identifies genomic regions (DMRs) where multiple adjacent CpGs show consistent differential methylation between groups. DMRcate uses a Gaussian kernel smoother on the limma moderated statistics and reports regions with their genomic coordinates, number of CpGs, and statistical significance. Requires `run_dmp` to have been run first.",
                     "fa_icon": "fas fa-map-marker"
                 },
-                "run_cometh": {
-                    "type": "boolean",
-                    "default": true,
-                    "description": "Run coMethDMR consensus DMR analysis alongside DMRcate.",
-                    "help_text": "When `true`, runs coMethDMR in addition to DMRcate and produces a consensus DMR table of regions detected by both methods. Requires `run_dmr` to be `true`.",
-                    "fa_icon": "fas fa-layer-group"
-                },
                 "save_intermediates": {
                     "type": "boolean",
                     "default": false,

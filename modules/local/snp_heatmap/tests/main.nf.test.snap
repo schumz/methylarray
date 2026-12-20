@@ -6,17 +6,17 @@
                     "05_heatmap_snp_correlation.png:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "1": [
-                    "versions.yml:md5,77ebab516de5407ac4b933aed2e779fc"
+                    "versions.yml:md5,2d9251f9d19c12347859ab5823b41927"
                 ],
                 "snp_heatmap_plot": [
                     "05_heatmap_snp_correlation.png:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    "versions.yml:md5,77ebab516de5407ac4b933aed2e779fc"
+                    "versions.yml:md5,2d9251f9d19c12347859ab5823b41927"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:59:00.270809",
+        "timestamp": "2026-11-06T22:04:47.64509",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

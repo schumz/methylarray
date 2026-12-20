@@ -3,68 +3,44 @@
         "content": [
             {
                 "0": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "1": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "2": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "3": [
-                    
-                ],
-                "4": [
-                    
-                ],
-                "5": [
-                    
-                ],
-                "6": [
-                    
-                ],
-                "7": [
-                    
-                ],
-                "8": [
-                    
-                ],
-                "9": [
-                    
-                ],
-                "cometh_combat_dir": [
-                    
-                ],
-                "cometh_norm_dir": [
-                    
-                ],
-                "cometh_plate_dir": [
-                    
-                ],
-                "consensus_combat_dir": [
-                    
-                ],
-                "consensus_norm_dir": [
-                    
-                ],
-                "consensus_plate_dir": [
-                    
+                    "versions.yml:md5,918436e1627b75de19381372e3b0455b"
                 ],
                 "dmr_combat_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "dmr_norm_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "dmr_plate_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "versions": [
-                    
+                    "versions.yml:md5,918436e1627b75de19381372e3b0455b"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:31.736587",
+        "timestamp": "2026-12-20T15:18:35.477389",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

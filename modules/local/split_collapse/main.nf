@@ -2,8 +2,10 @@ process SPLIT_COLLAPSE {
 
     tag "split_collapse"
     label 'process_medium'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/split_collapse/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    // No Singularity image: the Seqera SIF build times out on DMRcate's dependency tree,
+    // so Singularity converts this Docker image on the fly (docker://).
+    container 'community.wave.seqera.io/library/bioconductor-annotationhub_bioconductor-biocparallel_bioconductor-comethdmr_bioconductor-dmrcate_pruned:55903a77c4da265e'
 
     input:
     path beta3_rds
@@ -29,7 +31,6 @@ process SPLIT_COLLAPSE {
     "${task.process}":
         r-base: \$(R --version | head -n 1 | sed 's/R version //' | sed 's/ (.*//')
         r-dmrcate: \$(Rscript -e "cat(as.character(packageVersion('DMRcate')))")
-        r-sesame: \$(Rscript -e "cat(as.character(packageVersion('sesame')))")
     END_VERSIONS
     """
 
@@ -40,9 +41,8 @@ process SPLIT_COLLAPSE {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
-        r-dmrcate: 2.16.0
-        r-sesame: 1.18.0
+        r-base: 4.5.3
+        r-dmrcate: 3.6.0
     END_VERSIONS
     """
 }

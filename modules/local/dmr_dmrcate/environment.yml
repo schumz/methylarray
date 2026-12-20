@@ -1,17 +1,24 @@
-name: nf-core-methylarray
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
 channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconductor-dmrcate=2.16.0
-  - bioconductor-minfi=1.48.0
-  # Optional — install manually if params.run_cometh = true:
-  # - bioconductor-comethodmr
-  # - bioconductor-biocparallel
-  - bioconductor-limma=3.58.0
-  - bioconductor-sva=3.50.0
-  - r-readr=2.1.5
-  - r-ggplot2=3.5.1
-  - r-dplyr=1.1.4
-  - r-optparse=1.7.5
-  - r-base=4.4.0
+  # Kept in sync with the container, which also ships packages the script does not call
+  # directly (a leaner image exceeds the Seqera Containers build time limit).
+  - bioconda::bioconductor-annotationhub=4.0.0
+  - bioconda::bioconductor-biocparallel=1.44.0
+  - bioconda::bioconductor-comethdmr=1.14.0
+  - bioconda::bioconductor-dmrcate=3.6.0
+  - bioconda::bioconductor-experimenthub=3.0.0
+  - bioconda::bioconductor-genomicranges=1.62.1
+  - bioconda::bioconductor-illuminahumanmethylationepicv2anno.20a1.hg38=1.0.0
+  - bioconda::bioconductor-illuminahumanmethylationepicv2manifest=1.0.0
+  - bioconda::bioconductor-iranges=2.44.0
+  - bioconda::bioconductor-limma=3.66.0
+  - bioconda::bioconductor-minfi=1.56.0
+  - bioconda::bioconductor-s4vectors=0.48.1
+  - bioconda::bioconductor-sva=3.58.0
+  - conda-forge::r-dplyr=1.2.1
+  - conda-forge::r-optparse=1.8.2
+  - conda-forge::r-readr=2.2.0

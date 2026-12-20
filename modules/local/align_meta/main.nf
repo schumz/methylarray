@@ -2,8 +2,10 @@ process ALIGN_META {
 
     tag "align_meta"
     label 'process_low'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/align_meta/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/4b/4ba2828f8221575af8d2db54db2ae4cc94a144b8b45edde3c0920a5f160d7a16/data' :
+        'community.wave.seqera.io/library/r-dplyr_r-optparse_r-readr_r-tibble:5874727cb13aadd9' }"
 
     input:
     path bvals_rds
@@ -55,7 +57,7 @@ process ALIGN_META {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
+        r-base: 4.5.3
     END_VERSIONS
     """
 }

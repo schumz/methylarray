@@ -10,8 +10,7 @@ option_list <- list(
   make_option("--keep-groups",      type="character", default=NULL,                   dest="keep_groups",      help="Comma-separated groups to keep (default: keep all groups present in metadata)"),
   make_option("--posreps-strategy", type="character", default="mean",                 dest="posreps_strategy", help="EPICv2 positional replicate strategy"),
   make_option("--epicv2-remap",     type="character", default="true",                 dest="epicv2_remap",     help="EPICv2 remap (true/false)"),
-  make_option("--cofactors",        type="character", default="sex,age,bmi",          dest="cofactors",        help="Comma-separated cofactor names (must exist as columns in meta_aligned.csv)"),
-  make_option("--run-cometh",       type="character", default="false",                 dest="run_cometh",       help="Run coMethDMR + consensus analysis (true/false)")
+  make_option("--cofactors",        type="character", default="sex,age,bmi",          dest="cofactors",        help="Comma-separated cofactor names (must exist as columns in meta_aligned.csv)")
 )
 opt <- parse_args(OptionParser(option_list=option_list))
 
@@ -22,7 +21,6 @@ genome_build     <- opt$genome_build
 keep_groups      <- if (!is.null(opt$keep_groups) && nzchar(opt$keep_groups)) trimws(strsplit(opt$keep_groups, ",")[[1]]) else NULL
 posreps_strategy <- opt$posreps_strategy
 epicv2_remap     <- tolower(opt$epicv2_remap)  %in% c("true","1","yes")
-run_cometh       <- tolower(opt$run_cometh)   %in% c("true","1","yes")
 
 # Standard cofactor name → canonical column name in meta_aligned.csv
 COF_MAP       <- c(sex="Sex", age="Age", bmi="BMI")
@@ -63,10 +61,6 @@ make_all_pairwise_contrasts <- function(groups, design) {
     )
   )
 }
-
-# Force local hub to avoid network calls to bioconductor.org
-if (requireNamespace("AnnotationHub", quietly=TRUE))  AnnotationHub::setAnnotationHubOption("LOCAL", TRUE)
-if (requireNamespace("ExperimentHub", quietly=TRUE))  ExperimentHub::setExperimentHubOption("LOCAL", TRUE)
 
 strip_leading_X_if_numeric <- function(x) sub("^X(?=\\d+$)", "", x, perl=TRUE)
 
@@ -300,180 +294,6 @@ tryCatch({
   run_dmrcate("plate_in_model")
   run_dmrcate("combat")
   run_dmrcate("norm_only")
-
-  if (isTRUE(run_cometh)) {
-    if (!requireNamespace("coMethDMR", quietly=TRUE))
-      stop("coMethDMR is not installed but --run-cometh true was set.")
-
-
-
-    run_cometh <- function(method=c("plate_in_model","combat","norm_only")) {
-      method     <- match.arg(method)
-      cometh_dir <- paste0("DMR_coMethDMR__", method)
-      dir.create(cometh_dir, showWarnings=FALSE, recursive=TRUE)
-
-      tryCatch({
-        M_use <- M
-
-        if (method == "combat") {
-          if (!requireNamespace("sva", quietly=TRUE)) stop("[coMeth] Package 'sva' required for ComBat method.")
-          if (nlevels(meta_dmr$Plate) < 2) stop("[coMeth] ComBat needs >=2 Plate levels.")
-
-          rhs_combat <- c("0 + group", cof_formula_cols)
-          if (length(cell_cols_use) > 0) rhs_combat <- c(rhs_combat, cell_cols_use)
-          mod_combat  <- model.matrix(as.formula(paste("~", paste(rhs_combat, collapse=" + "))), data=meta_dmr)
-          colnames(mod_combat) <- make.names(colnames(mod_combat))
-          M_use       <- sva::ComBat(dat=as.matrix(M_use), batch=meta_dmr$Plate, mod=mod_combat, par.prior=TRUE, prior.plots=FALSE)
-          M_use       <- clean_M(M_use)
-        }
-
-        cov_cols <- cof_formula_cols
-        if (length(cell_cols_use) > 0) cov_cols <- c(cov_cols, cell_cols_use)
-        if (method == "plate_in_model")  cov_cols <- c(cov_cols, "Plate")
-
-        grps  <- levels(droplevels(meta_dmr$group))
-        pairs <- combn(grps, 2, simplify=FALSE)
-
-        cometh_summary <- list()
-
-        for (p in pairs) {
-          cn      <- paste0(p[2], "_vs_", p[1])
-          out_csv <- file.path(cometh_dir, paste0("coMethDMR_", cn, "_ranges.csv"))
-          cometh_summary[[cn]] <- tryCatch({
-            samp_idx  <- which(meta_dmr$group %in% p)
-            meta_pair <- meta_dmr[samp_idx, , drop=FALSE]
-            M_pair    <- M_use[, samp_idx, drop=FALSE]
-
-            pheno_df <- data.frame(pheno = as.integer(meta_pair$group == p[2]))
-            for (cv in cov_cols) {
-              if (cv %in% names(meta_pair)) pheno_df[[cv]] <- meta_pair[[cv]]
-            }
-
-            message("[coMethDMR] Running contrast: ", cn, " (method=", method, ")")
-
-            result <- coMethDMR::CoMethAllRegions(
-              dnam             = M_pair,
-              betaToM          = FALSE,
-              pheno_df         = pheno_df,
-              phenoCol         = "pheno",
-              covariates       = if (length(cov_cols) > 0) cov_cols else NULL,
-              arrayType        = "EPIC",
-              BPPARAM          = BiocParallel::SerialParam(),
-              returnAllRegions = FALSE
-            )
-
-            if (is.null(result) || nrow(result) == 0) {
-              write.csv(data.frame(), out_csv, row.names=FALSE)
-              data.frame(contrast=cn, nDMR=0)
-            } else {
-              sig <- result[!is.na(result$fdr) & result$fdr < 0.05, , drop=FALSE]
-              write.csv(sig, out_csv, row.names=FALSE)
-              data.frame(contrast=cn, nDMR=nrow(sig))
-            }
-          }, error = function(e) {
-            message("ERROR in coMethDMR contrast ", cn, " (method=", method, "): ", conditionMessage(e))
-            write.csv(data.frame(), out_csv, row.names=FALSE)
-            data.frame(contrast=cn, nDMR=0)
-          })
-        }
-
-        cometh_summary_df <- do.call(rbind, cometh_summary)
-        write.csv(cometh_summary_df, file.path(cometh_dir, "coMethDMR_summary_nDMR_per_contrast.csv"), row.names=FALSE)
-        readr::write_csv(meta_dmr, file.path(cometh_dir, "meta_used.csv"))
-      }, error = function(e) {
-        message("ERROR in run_cometh(method=", method, "): ", conditionMessage(e))
-        write.csv(
-          data.frame(contrast=character(), nDMR=integer()),
-          file.path(cometh_dir, "coMethDMR_summary_nDMR_per_contrast.csv"),
-          row.names=FALSE
-        )
-      })
-    }
-
-    cometh_plate_in_model <- run_cometh("plate_in_model")
-    cometh_combat         <- run_cometh("combat")
-    cometh_norm_only      <- run_cometh("norm_only")
-
-    # Consensus: DMRs detected by both DMRcate and coMethDMR (overlapping by >=1 bp)
-    for (method in c("plate_in_model", "combat", "norm_only")) {
-      consensus_dir <- paste0("DMR_consensus__", method)
-      dir.create(consensus_dir, showWarnings=FALSE, recursive=TRUE)
-
-      grps  <- levels(droplevels(meta_dmr$group))
-      pairs <- combn(grps, 2, simplify=FALSE)
-
-      consensus_summary <- list()
-
-      for (p in pairs) {
-        cn          <- paste0(p[2], "_vs_", p[1])
-        out_csv     <- file.path(consensus_dir, paste0("consensus_", cn, "_ranges.csv"))
-        dmrcate_csv <- file.path(paste0("DMR_DMRcate_EPICv2__", method), paste0("DMRcate_",   cn, "_ranges.csv"))
-        cometh_csv  <- file.path(paste0("DMR_coMethDMR__",      method), paste0("coMethDMR_", cn, "_ranges.csv"))
-
-        tryCatch({
-          df_d <- if (file.exists(dmrcate_csv)) read.csv(dmrcate_csv)  else data.frame()
-          df_c <- if (file.exists(cometh_csv))  read.csv(cometh_csv)   else data.frame()
-
-          if (nrow(df_d) == 0 || nrow(df_c) == 0) {
-            write.csv(data.frame(), out_csv, row.names=FALSE)
-            consensus_summary[[cn]] <- data.frame(contrast=cn, nDMR_DMRcate=nrow(df_d), nDMR_coMeth=nrow(df_c), nDMR_consensus=0)
-          } else {
-            gr_d <- GenomicRanges::GRanges(
-              seqnames = df_d$seqnames,
-              ranges   = IRanges::IRanges(start=df_d$start, end=df_d$end)
-            )
-
-            # coMethDMR output: accept either separate chr/start/end or regionID "chr:start:end"
-            if (all(c("chr","start","end") %in% names(df_c))) {
-              gr_c <- GenomicRanges::GRanges(
-                seqnames = df_c$chr,
-                ranges   = IRanges::IRanges(start=df_c$start, end=df_c$end)
-              )
-            } else if ("regionID" %in% names(df_c)) {
-              parts <- do.call(rbind, strsplit(as.character(df_c$regionID), ":"))
-              gr_c  <- GenomicRanges::GRanges(
-                seqnames = parts[, 1],
-                ranges   = IRanges::IRanges(start=as.integer(parts[, 2]), end=as.integer(parts[, 3]))
-              )
-            } else {
-              stop("Cannot parse coMethDMR output: missing chr/start/end or regionID columns")
-            }
-
-            hits       <- GenomicRanges::findOverlaps(gr_d, gr_c, minoverlap=1L)
-            d_idx      <- S4Vectors::queryHits(hits)
-            c_idx      <- S4Vectors::subjectHits(hits)
-            d_idx_uniq <- unique(d_idx)
-
-            if (length(d_idx_uniq) == 0) {
-              write.csv(data.frame(), out_csv, row.names=FALSE)
-              consensus_summary[[cn]] <- data.frame(contrast=cn, nDMR_DMRcate=nrow(df_d), nDMR_coMeth=nrow(df_c), nDMR_consensus=0)
-            } else {
-              coMeth_ids <- if ("regionID" %in% names(df_c)) {
-                vapply(d_idx_uniq, function(i) paste(df_c$regionID[c_idx[d_idx == i]], collapse=";"), character(1))
-              } else {
-                vapply(d_idx_uniq, function(i) {
-                  paste(paste0(df_c$chr[c_idx[d_idx==i]], ":", df_c$start[c_idx[d_idx==i]], ":", df_c$end[c_idx[d_idx==i]]), collapse=";")
-                }, character(1))
-              }
-              df_consensus                <- df_d[d_idx_uniq, , drop=FALSE]
-              df_consensus$coMeth_regionID <- coMeth_ids
-              write.csv(df_consensus, out_csv, row.names=FALSE)
-              consensus_summary[[cn]] <- data.frame(contrast=cn, nDMR_DMRcate=nrow(df_d), nDMR_coMeth=nrow(df_c), nDMR_consensus=nrow(df_consensus))
-            }
-          }
-        }, error = function(e) {
-          message("ERROR in consensus contrast ", cn, " (method=", method, "): ", conditionMessage(e))
-          write.csv(data.frame(), out_csv, row.names=FALSE)
-          consensus_summary[[cn]] <<- data.frame(contrast=cn, nDMR_DMRcate=NA_integer_, nDMR_coMeth=NA_integer_, nDMR_consensus=0)
-        })
-      }
-
-      consensus_summary_df <- do.call(rbind, consensus_summary)
-      write.csv(consensus_summary_df, file.path(consensus_dir, "consensus_summary_nDMR_per_contrast.csv"), row.names=FALSE)
-    }
-
-  } # end if requireNamespace("coMethDMR")
-
 }, error = function(e) {
   message("ERROR: ", conditionMessage(e))
   quit(status = 1)

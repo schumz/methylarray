@@ -2,8 +2,10 @@ process COVARIATE_PCA {
 
     tag "covariate_pca"
     label 'process_medium'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/covariate_pca/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/51/51dc5399397ceaf10f246a3a748e7367cde0db79f7cb0fe531ff7a4717887a91/data' :
+        'community.wave.seqera.io/library/bioconductor-champ_r-dplyr_r-matrixstats_r-optparse_r-readr:f421852c1b517aed' }"
 
     input:
     path bvals_aligned_rds
@@ -42,9 +44,9 @@ process COVARIATE_PCA {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
-        bioconductor-champ: 2.32.0
-        bioconductor-sva: 3.50.0
+        r-base: 4.2.3
+        bioconductor-champ: 2.28.0
+        bioconductor-sva: 3.46.0
     END_VERSIONS
     """
 }

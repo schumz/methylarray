@@ -3,32 +3,36 @@
         "content": [
             {
                 "0": [
-                    
+                    "covariates_PC_association_minuslog10p.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "1": [
-                    
+                    "covariate_checks.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "2": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "3": [
-                    
+                    "versions.yml:md5,97dab94a299480fab281f20ba856e056"
                 ],
                 "champ_svd_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "covariate_checks_txt": [
-                    
+                    "covariate_checks.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "pc_association_csv": [
-                    
+                    "covariates_PC_association_minuslog10p.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    
+                    "versions.yml:md5,97dab94a299480fab281f20ba856e056"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:22.360866",
+        "timestamp": "2026-12-20T15:18:28.773178",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

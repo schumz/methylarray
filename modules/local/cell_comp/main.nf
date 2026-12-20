@@ -2,8 +2,10 @@ process CELL_COMP {
 
     tag "cell_comp"
     label 'process_high'
-    container 'quay.io/nf-core/methylarray:1.0.0dev'
-    conda "${projectDir}/modules/local/cell_comp/environment.yml"
+    conda "${moduleDir}/environment.yml"
+    container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
+        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/a2/a293fe826012586628729be296dfd56c0183701d8bb3bc6f1b2e19d1a42a992b/data' :
+        'community.wave.seqera.io/library/bioconductor-annotationhub_bioconductor-experimenthub_bioconductor-flowsorted.blood.epic_bioconductor-illuminahumanmethylationepicv2anno.20a1.hg38_pruned:058121a7f36253ea' }"
 
     input:
     path rg_rds
@@ -37,9 +39,9 @@ process CELL_COMP {
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
-        r-base: 4.4.0
-        r-minfi: 1.48.0
-        bioconductor-flowsorted.blood.epic: 2.4.0
+        r-base: 4.5.3
+        r-minfi: 1.56.0
+        bioconductor-flowsorted.blood.epic: 2.14.0
     END_VERSIONS
     """
 }

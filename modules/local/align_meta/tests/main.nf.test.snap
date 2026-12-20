@@ -21,7 +21,7 @@
                     "mVals_aligned.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "6": [
-                    "versions.yml:md5,b078f6530773e23d8c4504a66d0de002"
+                    "versions.yml:md5,b5bacabeb11ceb7d4258d4a55ad193b4"
                 ],
                 "bvals_aligned_csv": [
                     "bVals_aligned.csv:md5,d41d8cd98f00b204e9800998ecf8427e"
@@ -42,11 +42,11 @@
                     "mVals_aligned.rds:md5,d41d8cd98f00b204e9800998ecf8427e"
                 ],
                 "versions": [
-                    "versions.yml:md5,b078f6530773e23d8c4504a66d0de002"
+                    "versions.yml:md5,b5bacabeb11ceb7d4258d4a55ad193b4"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:16.25449",
+        "timestamp": "2026-11-06T22:04:02.867191",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"

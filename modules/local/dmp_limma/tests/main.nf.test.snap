@@ -3,32 +3,44 @@
         "content": [
             {
                 "0": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "1": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "2": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "3": [
-                    
+                    "versions.yml:md5,19c4a72806a98b286a86b6c4f93fe586"
                 ],
                 "dmp_combat_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "dmp_norm_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "dmp_plate_dir": [
-                    
+                    [
+                        
+                    ]
                 ],
                 "versions": [
-                    
+                    "versions.yml:md5,19c4a72806a98b286a86b6c4f93fe586"
                 ]
             }
         ],
-        "timestamp": "2026-08-01T10:58:28.748375",
+        "timestamp": "2026-12-20T15:18:32.283069",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.10.3"
