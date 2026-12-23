@@ -16,9 +16,9 @@ nextflow_workflow {
             }
             workflow {
                 """
-                input[0] = file("stub_samplesheet.tsv")
-                input[1] = file("stub_idat_dir")
-                input[2] = file("stub_meta.csv")
+                input[0] = channel.of(file("stub_samplesheet.tsv"))
+                input[1] = channel.of(file("stub_idat_dir"))
+                input[2] = channel.of(file("stub_meta.csv"))
                 """
             }
         }

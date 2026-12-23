@@ -165,10 +165,15 @@ tryCatch({
         mod_combat <- model.matrix(as.formula(paste("~ 0 +", paste(rhs_base, collapse=" + "))), data=df2)
         colnames(mod_combat) <- make.names(colnames(mod_combat))
 
+        # ComBat needs a model with an intercept: with ~ 0 + group, the group
+        # columns add up to the batch columns ComBat adds, and it then always
+        # reports a covariate confounded with batch.
+        mod_for_combat <- model.matrix(as.formula(paste("~", paste(rhs_base, collapse=" + "))), data=df2)
+
         m_for_fit <- sva::ComBat(
           dat=as.matrix(mVals2),
           batch=df2$Plate,
-          mod=mod_combat,
+          mod=mod_for_combat,
           par.prior=TRUE,
           prior.plots=FALSE
         )

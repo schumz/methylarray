@@ -174,7 +174,8 @@ tryCatch({
         if (!requireNamespace("sva", quietly=TRUE)) stop("[DMR] Package 'sva' required for ComBat method.")
         if (nlevels(meta_dmr$Plate) < 2) stop("[DMR] ComBat needs >=2 Plate levels.")
 
-        rhs_combat <- c("0 + group", cof_formula_cols)
+        # ComBat needs a model with an intercept (see dmp_limma.R)
+        rhs_combat <- c("group", cof_formula_cols)
         if (length(cell_cols_use) > 0) rhs_combat <- c(rhs_combat, cell_cols_use)
 
         mod_combat <- model.matrix(as.formula(paste("~", paste(rhs_combat, collapse=" + "))), data=meta_dmr)

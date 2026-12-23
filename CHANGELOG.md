@@ -27,6 +27,8 @@ Initial release of nf-core/methylarray, created with the [nf-core](https://nf-co
 - DMR_DMRCATE: Differential methylation region analysis using DMRcate with EPICv2 replicate remapping (enabled with `--run_dmr`).
 - Parameters: `--annotation`, `--genome_build`, `--p_det`, `--fail_sample_fr`, `--fail_probe_fr`, `--sesame_prep`, `--do_rmsnpandch`, `--snp_dist_bp`, `--snp_maf`, `--do_estimate_cellcomp`, `--filter_xy`, `--filter_noncg`, `--export_csv_matrices`, `--save_final_matrices_rds`, `--matrix_rds_compression`, `--keep_groups`, `--epicv2_remap`, `--posreps_strategy`, `--run_covariate_pca`, `--run_champ_svd`, `--run_dmp`, `--run_dmr`.
 - Bead count masking (minimum 3 beads per probe) is applied internally by SeSAMe's `qualityMask` (Q step) inside `SESAME_POOBAH_QC`, replacing the former two-stage approach that also applied `minfi::getNBeads()` in `FILTER_XY_NONCG_BEADS`. The parameters `--filter_beads`, `--bead_min`, and `--bead_fail_frac` have been removed.
+- `--idat_dir` also accepts a `.tar.gz` archive of the IDAT directory (local path or URL), extracted with the nf-core `untar` module.
+- Test profile based on 4 public EPICv2 whole blood samples from GEO series GSE285813.
 - Support for Docker, Singularity, Conda/Mamba, Podman, Charliecloud, Apptainer and Wave execution profiles.
 - nf-core template v3.5.2.
 

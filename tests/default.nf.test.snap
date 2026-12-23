@@ -1,0 +1,123 @@
+{
+    "-profile test": {
+        "content": [
+            {
+                "ALIGN_META": {
+                    "r-base": "4.5.3"
+                },
+                "DENSITY_PLOTS": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "FILTER_XY_NONCG_BEADS": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "FINAL_EXPORTS": {
+                    "r-base": "4.5.3"
+                },
+                "IMPORT_IDAT": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "QC_REPORT_CONTROLS": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "RAW_INTENSITIES_QC": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "SESAME_POOBAH_QC": {
+                    "r-base": "4.5.3",
+                    "r-sesame": "1.28.1",
+                    "r-minfi": "1.56.0"
+                },
+                "SEX_QC": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "SNP_HEATMAP": {
+                    "r-base": "4.5.3",
+                    "r-minfi": "1.56.0"
+                },
+                "SPLIT_COLLAPSE": {
+                    "r-base": "4.5.3",
+                    "r-dmrcate": "3.6.0"
+                },
+                "UNTAR": {
+                    "untar": 1.35
+                },
+                "Workflow": {
+                    "nf-core/methylarray": "v1.0.0dev"
+                }
+            },
+            [
+                "align_meta",
+                "align_meta/bVals_aligned.rds",
+                "align_meta/mVals_aligned.rds",
+                "align_meta/meta_aligned.csv",
+                "density_plots",
+                "density_plots/06_density_beta_raw.png",
+                "density_plots/07_density_beta_sesame.png",
+                "filter_xy_noncg_beads",
+                "filter_xy_noncg_beads/filtering_summary.tsv",
+                "final_exports",
+                "final_exports/bVals_final.rds",
+                "final_exports/mVals_final.rds",
+                "final_exports/probes_final.csv",
+                "final_exports/qc_summary.txt",
+                "final_exports/samples_final.csv",
+                "import_idat",
+                "import_idat/targets.tsv",
+                "pipeline_info",
+                "pipeline_info/nf_core_methylarray_software_versions.yml",
+                "qc_report_controls",
+                "qc_report_controls/00_controlStrip_EXTENSION.png",
+                "qc_report_controls/00_controlStrip_HYBRIDIZATION.png",
+                "qc_report_controls/00_controlStrip_NEGATIVE.png",
+                "qc_report_controls/00_controlStrip_NON_POLYMORPHIC.png",
+                "qc_report_controls/00_controlStrip_SPECIFICITY_I.png",
+                "qc_report_controls/00_controlStrip_SPECIFICITY_II.png",
+                "qc_report_controls/00_controlStrip_STAINING.png",
+                "qc_report_controls/00_controlStrip_TARGET_REMOVAL.png",
+                "qc_report_controls/00_qcReport.pdf",
+                "qc_report_controls/03_control_bisulfite_I.png",
+                "qc_report_controls/04_control_bisulfite_II.png",
+                "raw_intensities_qc",
+                "raw_intensities_qc/01_plotQC_raw_intensities.png",
+                "raw_intensities_qc/low_intensity_samples.tsv",
+                "raw_intensities_qc/qc_raw.tsv",
+                "sesame_poobah_qc",
+                "sesame_poobah_qc/02_hist_failrate_per_sample_masking.png",
+                "sesame_poobah_qc/dropped_samples.csv",
+                "sesame_poobah_qc/masking_failrate_per_probe.csv",
+                "sesame_poobah_qc/masking_failrate_per_sample.csv",
+                "sesame_poobah_qc/targets_filtered.tsv",
+                "sex_qc",
+                "sex_qc/08_plotSex_predicted.png",
+                "sex_qc/qc_predicted_sex.csv",
+                "snp_heatmap",
+                "snp_heatmap/05_heatmap_snp_correlation.png",
+                "split_collapse"
+            ],
+            [
+                "meta_aligned.csv:md5,146fe3db791164388603d4808823064a",
+                "filtering_summary.tsv:md5,c959bd9d203d8b9f6137f694f9ac02d0",
+                "probes_final.csv:md5,856202bf57fa106ab28c04a4ac10eb14",
+                "qc_summary.txt:md5,ca9a298ae731d674e6cd8d4c1fe83e1d",
+                "samples_final.csv:md5,cee9b6b9e2b5b5157d2ea10f77a569bb",
+                "targets.tsv:md5,81008eb64b1e9874b2c0c3092e5e5703",
+                "dropped_samples.csv:md5,cb2c37a80bdea3598f70f5ac920b53db",
+                "masking_failrate_per_probe.csv:md5,d74c1e0e8225a6bfafb9e50d4b63f5d5",
+                "masking_failrate_per_sample.csv:md5,9ef06906d6f7b9b738ba911aed29b995",
+                "targets_filtered.tsv:md5,81008eb64b1e9874b2c0c3092e5e5703"
+            ]
+        ],
+        "timestamp": "2026-12-20T21:20:22.693303",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.0"
+        }
+    }
+}

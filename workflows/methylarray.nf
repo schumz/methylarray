@@ -6,6 +6,8 @@
 
 include { softwareVersionsToYAML } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 
+include { UNTAR                  } from '../modules/nf-core/untar/main'
+
 include { IMPORT_IDAT            } from '../modules/local/import_idat'
 include { RAW_INTENSITIES_QC     } from '../modules/local/raw_intensities_qc'
 include { SESAME_POOBAH_QC       } from '../modules/local/sesame_poobah_qc'
@@ -32,12 +34,23 @@ workflow METHYLARRAY {
 
     take:
     ch_samplesheet // channel: path to sample sheet (--input / params.input)
-    ch_idatdir     // channel: path to IDAT directory (--idat_dir)
+    ch_idat_input  // channel: path to IDAT directory or .tar.gz archive (--idat_dir)
     ch_meta        // channel: path to metadata CSV (--meta_file)
 
     main:
 
     ch_versions = channel.empty()
+
+    //
+    // Extract the IDAT files when --idat_dir is a .tar.gz archive
+    // (a remote directory cannot be staged over HTTP, an archive can)
+    //
+    ch_idat_branched = ch_idat_input.branch { idat ->
+        archive: idat.name.endsWith('.tar.gz')
+        directory: true
+    }
+    UNTAR(ch_idat_branched.archive.map { archive -> [[id: 'idat'], archive] })
+    ch_idatdir = ch_idat_branched.directory.mix(UNTAR.out.untar.map { _meta, dir -> dir })
 
     //
     // Step 1: Import IDAT files and build RGset / targets
@@ -175,7 +188,12 @@ workflow METHYLARRAY {
     //
     // Collate and save software versions
     //
+    ch_topic_versions = channel.topic('versions')
+        .distinct()
+        .map { process, tool, version -> "${process.tokenize(':')[-1]}:\n  ${tool}: ${version}" }
+
     softwareVersionsToYAML(ch_versions)
+        .mix(ch_topic_versions)
         .collectFile(
             storeDir: "${params.outdir}/pipeline_info",
             name: 'nf_core_methylarray_software_versions.yml',

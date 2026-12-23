@@ -29,17 +29,26 @@ SAMPLE_003	207842290094	R01C01
 | `Sentrix_ID`       | Illumina array barcode (e.g. `207842290093`). Together with `Sentrix_Position` this identifies the IDAT file pair. |
 | `Sentrix_Position` | Array section identifier in the format `RxxCxx` (e.g. `R01C01`).                                                   |
 
-The pipeline locates IDAT files by concatenating `Sentrix_ID` and `Sentrix_Position` (e.g. `207842290093_R01C01_Grn.idat` and `207842290093_R01C01_Red.idat`). Files may reside in subdirectories within `--idat_dir`.
+The pipeline locates IDAT files by concatenating `Sentrix_ID` and `Sentrix_Position` (e.g. `207842290093_R01C01_Grn.idat` and `207842290093_R01C01_Red.idat`). Files must be placed in one subdirectory per `Sentrix_ID` within `--idat_dir`.
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 
 ## IDAT directory (`--idat_dir`)
 
-Point this parameter to the directory containing your raw IDAT files. Subdirectories are searched recursively.
+Point this parameter to the directory containing your raw IDAT files, with one subdirectory per `Sentrix_ID`:
+
+```text
+idat/
+└── 207842290093/
+    ├── 207842290093_R01C01_Grn.idat
+    └── 207842290093_R01C01_Red.idat
+```
 
 ```bash
 --idat_dir '[path to directory containing IDAT files]'
 ```
+
+A `.tar.gz` archive of this directory (local path or URL) is also accepted and extracted automatically.
 
 Each sample requires a green-channel (`*_Grn.idat`) and a red-channel (`*_Red.idat`) file. Files are matched to samplesheet rows using the `Sentrix_ID_Sentrix_Position` prefix.
 

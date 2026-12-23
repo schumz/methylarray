@@ -142,14 +142,15 @@ tryCatch({
       dplyr::transmute(
         Sample_Name  = as.character(sample_id),
         Sample_Group = factor(group),
-        Sex   = factor(Sex),
-        Age   = suppressWarnings(as.numeric(age)),
-        BMI   = suppressWarnings(as.numeric(bmi)),
         Plate = factor(Plate),
         dplyr::across(dplyr::all_of(intersect("Array", names(meta))), ~ factor(.x)),
         dplyr::across(dplyr::all_of(cell_cols), ~ suppressWarnings(as.numeric(.x)))
       )
     pd <- as.data.frame(pd); rownames(pd) <- pd$Sample_Name
+    # Sex, age and BMI are optional metadata columns
+    if ("Sex" %in% names(meta)) pd$Sex <- factor(meta$Sex)
+    if ("age" %in% names(meta)) pd$Age <- suppressWarnings(as.numeric(meta$age))
+    if ("bmi" %in% names(meta)) pd$BMI <- suppressWarnings(as.numeric(meta$bmi))
 
     bVals2 <- bVals
     na_thr <- 0.01
